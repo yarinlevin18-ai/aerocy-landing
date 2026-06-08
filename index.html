@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add('js');</script>
+<title>AeroCy — Uncompromising Global Security for Your Journey</title>
+<meta name="description" content="Intelligence-led protection and crisis management for delegations, executives, and individuals traveling worldwide. Operational experience in nearly 100 countries." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500;600;700&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2A47;
+    --navy-soft:#21466b;
+    --dusty:#5B7C99;
+    --gold:#B8902F;
+    --gold-soft:#C8A24B;
+    --ink:#1C2B3A;
+    --muted:#5A6B7A;
+    --line:#E6E1D6;
+    --paper:#FBFAF6;
+    --sand:#F1EBDD;
+    --white:#ffffff;
+    --shadow:0 18px 50px rgba(14,42,71,.10);
+    --radius:16px;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  html[lang="he"]{ --serif:'Frank Ruhl Libre', serif; --sans:'Assistant', system-ui, sans-serif; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:500; line-height:1.15; color:var(--navy); letter-spacing:-.01em; }
+
+  /* language visibility */
+  html[lang="en"] .he{ display:none !important; }
+  html[lang="he"] .en{ display:none !important; }
+  html[lang="he"] body{ letter-spacing:0; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .eyebrow{ font-family:var(--sans); font-weight:600; letter-spacing:.16em; text-transform:uppercase; font-size:.72rem; color:var(--gold); }
+  html[lang="he"] .eyebrow{ letter-spacing:.06em; }
+
+  /* Header */
+  header{ position:sticky; top:0; z-index:50; background:rgba(251,250,246,.85); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); transition:background .35s ease, box-shadow .35s ease, backdrop-filter .35s ease, border-color .35s ease; }
+  header.scrolled{ background:rgba(251,250,246,.94); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 8px 30px rgba(14,42,71,.12); border-bottom-color:#dcd6c8; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:74px; gap:18px; }
+  .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; }
+  .brand svg{ width:34px; height:34px; flex:none; }
+  .brand .name{ font-family:var(--serif); font-weight:600; font-size:1.4rem; color:var(--navy); letter-spacing:.02em; }
+  .brand .name b{ color:var(--gold); font-weight:600; }
+  .nav-links{ display:flex; gap:30px; align-items:center; }
+  .nav-links a{ text-decoration:none; color:var(--muted); font-size:.93rem; font-weight:500; transition:color .2s; }
+  .nav-links a:hover{ color:var(--navy); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .lang{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--white); }
+  .lang button{ border:0; background:transparent; padding:7px 13px; cursor:pointer; font-family:var(--sans); font-size:.82rem; font-weight:600; color:var(--muted); }
+  .lang button.active{ background:var(--navy); color:#fff; }
+  .btn{ display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:13px 24px; border-radius:999px; font-weight:600; font-size:.92rem; border:0; cursor:pointer; transition:transform .15s, box-shadow .2s, background .2s; box-shadow:0 8px 20px rgba(14,42,71,.18); }
+  .btn:hover{ transform:translateY(-2px); background:var(--navy-soft); }
+  .btn.gold{ background:linear-gradient(135deg,var(--gold-soft),var(--gold)); box-shadow:0 8px 22px rgba(184,144,47,.3); color:#fff; }
+  .btn.ghost{ background:transparent; color:var(--navy); border:1px solid var(--navy); box-shadow:none; }
+  .btn.ghost:hover{ background:var(--navy); color:#fff; }
+  .nav .btn{ padding:10px 20px; }
+
+  /* Hero */
+  .hero{ position:relative; overflow:hidden; }
+  .hero-media{ position:absolute; inset:0; z-index:0; }
+  .hero-media img{ width:100%; height:100%; object-fit:cover; }
+  .hero-media::after{ content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(251,250,246,.97) 0%, rgba(251,250,246,.86) 38%, rgba(251,250,246,.45) 65%, rgba(251,250,246,.15) 100%); }
+  html[dir="rtl"] .hero-media::after{ background:linear-gradient(260deg, rgba(251,250,246,.97) 0%, rgba(251,250,246,.86) 38%, rgba(251,250,246,.45) 65%, rgba(251,250,246,.15) 100%); }
+  .hero-inner{ position:relative; z-index:1; padding:108px 0 116px; }
+  .hero-col{ max-width:640px; }
+  .hero h1{ font-size:clamp(2.3rem,5vw,3.7rem); margin:18px 0 22px; }
+  .hero .lead{ font-size:1.18rem; color:var(--ink); margin-bottom:18px; max-width:560px; }
+  .hero .sub{ font-size:1.02rem; color:var(--muted); margin-bottom:34px; max-width:560px; }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* trust strip */
+  .trust{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--white); }
+  .trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:30px 0; text-align:center; }
+  .trust-grid .num{ font-family:var(--serif); font-size:1.9rem; color:var(--navy); font-weight:600; }
+  .trust-grid .lbl{ font-size:.82rem; color:var(--muted); margin-top:4px; }
+
+  section.block{ padding:92px 0; }
+  .section-head{ max-width:720px; margin-bottom:46px; }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin:14px 0 16px; }
+  .section-head p{ color:var(--muted); font-size:1.08rem; }
+
+  /* intelligence split */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .split .copy p{ color:var(--muted); margin-bottom:16px; font-size:1.05rem; }
+  .panel{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:34px; }
+  .panel h3{ font-size:1.15rem; margin-bottom:8px; }
+  .panel .ico{ width:46px;height:46px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;margin-bottom:16px; color:var(--gold); }
+  .panel-list{ display:grid; gap:16px; }
+
+  /* aviation w/ image */
+  .media-split{ display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  .media-split .shot{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); aspect-ratio:16/11; }
+  .media-split .shot img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .feat{ display:flex; gap:16px; margin-bottom:22px; }
+  .feat .dot{ flex:none; width:40px; height:40px; border-radius:10px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .feat h4{ font-family:var(--sans); font-size:1.02rem; font-weight:600; color:var(--navy); margin-bottom:3px; }
+  .feat p{ color:var(--muted); font-size:.96rem; }
+
+  /* protect cards */
+  .cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:30px 26px; transition:transform .2s, box-shadow .2s; }
+  .card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+  .card .ico{ width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#fff,var(--sand)); border:1px solid var(--line); display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--gold); }
+  .card h3{ font-size:1.12rem; margin-bottom:8px; }
+  .card p{ color:var(--muted); font-size:.94rem; }
+
+  /* destinations band */
+  .dest{ background:var(--navy); color:#fff; }
+  .dest .section-head h2{ color:#fff; }
+  .dest .section-head p{ color:#cdd9e6; }
+  .dest .eyebrow{ color:var(--gold-soft); }
+  .dest-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .dest-card{ position:relative; border-radius:var(--radius); overflow:hidden; aspect-ratio:4/3; box-shadow:0 20px 40px rgba(0,0,0,.25); }
+  .dest-card img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .dest-card:hover img{ transform:scale(1.06); }
+  .dest-card span{ position:absolute; inset-inline-start:18px; bottom:16px; color:#fff; font-family:var(--serif); font-size:1.25rem; font-weight:600; text-shadow:0 2px 12px rgba(0,0,0,.55); z-index:2; }
+  .dest-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(8,20,35,.7), transparent 55%); }
+
+  /* contact */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1.1fr; gap:56px; align-items:center; }
+  .contact .lead-copy h2{ font-size:clamp(1.9rem,3.4vw,2.7rem); margin-bottom:16px; }
+  .contact .lead-copy p{ color:var(--muted); font-size:1.08rem; margin-bottom:24px; }
+  .contact .reassure{ display:flex; align-items:center; gap:10px; color:var(--navy); font-weight:600; font-size:.95rem; margin-bottom:12px; }
+  form{ background:var(--white); border:1px solid var(--line); border-radius:20px; padding:34px; box-shadow:var(--shadow); }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:.82rem; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .field input, .field textarea{ width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:11px; font-family:var(--sans); font-size:.96rem; background:var(--paper); color:var(--ink); transition:border .2s, box-shadow .2s; }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--dusty); box-shadow:0 0 0 3px rgba(91,124,153,.15); background:#fff; }
+  .field textarea{ resize:vertical; min-height:96px; }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  form .btn{ width:100%; margin-top:6px; }
+  .ok{ display:none; background:#eef6ee; border:1px solid #cfe6cf; color:#246b35; padding:14px; border-radius:11px; font-size:.95rem; font-weight:500; margin-top:14px; }
+  .ok.show{ display:block; }
+
+  /* footer */
+  footer.foot{ background:var(--paper); border-top:1px solid var(--line); padding:40px 0; }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  .foot-row .muted{ color:var(--muted); font-size:.86rem; }
+
+  /* ===== Animations ===== */
+  /* Scroll reveal — JS-gated so all content stays visible if JS is disabled or fails */
+  .reveal{ opacity:1; transform:none; }
+  html.js .reveal{ opacity:0; transform:translateY(34px); transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); will-change:opacity, transform; }
+  html.js .reveal.in{ opacity:1; transform:none; }
+
+  /* Hero load sequence */
+  html.js .hero .hl{ opacity:0; transform:translateY(22px); transition:opacity .85s cubic-bezier(.22,.61,.36,1), transform .85s cubic-bezier(.22,.61,.36,1); }
+  html.js .hero.loaded .hl{ opacity:1; transform:none; }
+
+  /* Ken Burns on hero image (vertical/scale only — RTL-safe) */
+  @keyframes kenburns{ from{ transform:scale(1.04); } to{ transform:scale(1.15); } }
+  html.js .hero-media img{ animation:kenburns 34s ease-in-out infinite alternate; transform-origin:55% 45%; will-change:transform; }
+
+  @media (max-width:920px){
+    .split,.media-split,.contact-grid{ grid-template-columns:1fr; gap:34px; }
+    .cards{ grid-template-columns:repeat(2,1fr); }
+    .trust-grid{ grid-template-columns:repeat(2,1fr); gap:18px 12px; }
+    .dest-grid{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+    .media-split .shot{ order:-1; }
+  }
+  @media (max-width:560px){
+    .cards{ grid-template-columns:1fr; }
+    .row2{ grid-template-columns:1fr; }
+    .hero-inner{ padding:70px 0; }
+  }
+
+  /* Respect reduced-motion: show everything instantly, no movement */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+      scroll-behavior:auto !important;
+    }
+    html.js .reveal,
+    html.js .hero .hl{ opacity:1 !important; transform:none !important; }
+    html.js .hero-media img{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AeroCy">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#0E2A47" stroke-width="1.6"/>
+        <path d="M24 7 C24 7 33 17 33 28 C33 35 29 41 24 41 C19 41 15 35 15 28 C15 17 24 7 24 7 Z" fill="#0E2A47"/>
+        <path d="M24 13 C24 13 29 19 29 27 C29 32 27 36 24 36 C21 36 19 32 19 27 C19 19 24 13 24 13 Z" fill="#B8902F"/>
+        <path d="M9 24 H39" stroke="#B8902F" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="name">Aero<b>Cy</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#edge" class="en">Intelligence Edge</a><a href="#edge" class="he">היתרון המודיעיני</a>
+      <a href="#aviation" class="en">Expertise</a><a href="#aviation" class="he">מומחיות</a>
+      <a href="#protect" class="en">Who We Protect</a><a href="#protect" class="he">קהל היעד</a>
+      <a href="#contact" class="en">Contact</a><a href="#contact" class="he">צרו קשר</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-he" onclick="setLang('he')">עברית</button>
+      </div>
+      <a href="#contact" class="btn">
+        <span class="en">Secure Your Journey</span><span class="he">הבטיחו את נסיעתכם</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EckCCV1wJOdG1hUe9zUdsK2yuU/hf_20260608_094627_b784aab2-d478-4094-8389-1096e2be1ddc.png" alt="Aerial view of a bright Mediterranean coastline at golden hour" />
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-col">
+      <span class="eyebrow hl en" style="transition-delay:.08s">Global Security &middot; Aviation &middot; Crisis Management</span>
+      <span class="eyebrow hl he" style="transition-delay:.08s">אבטחה גלובלית &middot; תעופה &middot; ניהול משברים</span>
+      <h1 class="hl en" style="transition-delay:.18s">Uncompromising Global Security for Your Journey</h1>
+      <h1 class="hl he" style="transition-delay:.18s">אבטחה גלובלית ללא פשרות – לכל יעד, בכל משימה</h1>
+      <p class="lead hl en" style="transition-delay:.30s">Intelligence-led protection and crisis management for delegations, executives, and individuals traveling worldwide.</p>
+      <p class="lead hl he" style="transition-delay:.30s">מעטפת אבטחה מונחית-מודיעין וניהול משברים למשלחות, בכירים ויחידים ברחבי העולם.</p>
+      <p class="sub hl en" style="transition-delay:.40s">From corporate missions and sports competitions to private leisure travel, we ensure your complete safety. With operational experience in nearly 100 countries and unmatched expertise in civil aviation security, your peace of mind begins before takeoff.</p>
+      <p class="sub hl he" style="transition-delay:.40s">בין אם מדובר בנסיעת עסקים, תחרות ספורט בינלאומית, או טיול פרטי – אנו מבטיחים את שלומכם. עם ניסיון מבצעי בקרוב ל-100 מדינות ומומחיות חסרת תקדים באבטחת תעופה אזרחית, השקט הנפשי שלכם מתחיל הרבה לפני ההמראה.</p>
+      <div class="hero-cta hl" style="transition-delay:.52s">
+        <a href="#contact" class="btn gold"><span class="en">Secure Your Next Journey</span><span class="he">הבטיחו את הנסיעה הבאה</span></a>
+        <a href="#edge" class="btn ghost"><span class="en">How We Work</span><span class="he">איך אנחנו פועלים</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TRUST STRIP ============== -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="reveal"><div class="num">~100</div><div class="lbl en">Countries of operation</div><div class="lbl he">מדינות פעילות</div></div>
+    <div class="reveal"><div class="num">24/7</div><div class="lbl en">Real-time crisis response</div><div class="lbl he">מענה משברים בזמן אמת</div></div>
+    <div class="reveal"><div class="num">100s</div><div class="lbl en">Complex missions yearly</div><div class="lbl he">מבצעים מורכבים בשנה</div></div>
+    <div class="reveal"><div class="num">Gov-Level</div><div class="lbl en">Aviation coordination</div><div class="lbl he">תיאום ברמה המדינית</div></div>
+  </div>
+</div>
+
+<!-- ============== INTELLIGENCE EDGE ============== -->
+<section class="block" id="edge">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <span class="eyebrow en">The Intelligence Edge</span>
+      <span class="eyebrow he">היתרון היחסי שלנו</span>
+      <h2 class="en">Proactive Protection, Driven by Intelligence</h2>
+      <h2 class="he">הגנה פרואקטיבית, מבוססת מודיעין</h2>
+      <p class="en">Long-standing professional experience is essential, but anticipating the threat is what saves lives. Unlike standard security providers, our protection strategies are anchored in proactive intelligence.</p>
+      <p class="he">ניסיון מקצועי רב-שנים הוא הכרחי, אך היכולת לחזות את האיום היא זו שמצילה חיים. הייחודיות שלנו טמונה ביכולת לבנות מענה אבטחתי המבוסס על הערכת איומים מדויקת המופקת על ידי יחידת המודיעין הארגונית שלנו.</p>
+      <p class="en">Every mission is backed by our dedicated Organizational Intelligence Unit, which builds a comprehensive, dynamic threat assessment tailored to your specific destination, profile, and itinerary. We don't just react to threats — we neutralize them before they materialize.</p>
+      <p class="he">אנו מנתחים את היעד, הפרופיל ומטרת הנסיעה, ומרכיבים אסטרטגיית הגנה אקטיבית ודינמית. אנו לא מסתפקים בתגובה לאירועים – אלא מזהים ומנטרלים את הסיכון טרם התהוותו.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="ico">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3 class="en">Dedicated Organizational Intelligence Unit</h3>
+      <h3 class="he">יחידת מודיעין ארגונית ייעודית</h3>
+      <div class="panel-list" style="margin-top:18px">
+        <p class="en" style="color:var(--muted)"><b style="color:var(--navy)">Destination analysis</b> — dynamic threat assessment tailored to where you go.</p>
+        <p class="he" style="color:var(--muted)"><b style="color:var(--navy)">ניתוח יעד</b> — הערכת איומים דינמית המותאמת ליעד שלכם.</p>
+        <p class="en" style="color:var(--muted)"><b style="color:var(--navy)">Profile &amp; itinerary mapping</b> — protection built around your specific exposure.</p>
+        <p class="he" style="color:var(--muted)"><b style="color:var(--navy)">מיפוי פרופיל ומסלול</b> — הגנה הבנויה סביב החשיפה הייחודית שלכם.</p>
+        <p class="en" style="color:var(--muted)"><b style="color:var(--navy)">Threat neutralization</b> — risks identified and handled before they materialize.</p>
+        <p class="he" style="color:var(--muted)"><b style="color:var(--navy)">נטרול איומים</b> — סיכונים מזוהים ומטופלים טרם התהוותם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== AVIATION / CRISIS ============== -->
+<section class="block" id="aviation" style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow en">Aviation, Emergency &amp; Global Expertise</span>
+      <span class="eyebrow he">תעופה, חירום ופריסה גלובלית</span>
+      <h2 class="en">Global Reach, Complete Crisis Control</h2>
+      <h2 class="he">מומחיות בינלאומית, שליטה מלאה בחירום</h2>
+      <p class="en">Moving high-profile individuals and groups requires frictionless logistics, specialized security protocols, and readiness for any scenario.</p>
+      <p class="he">שינוע של אישים וקבוצות דורש לוגיסטיקה נטולת חיכוך, פרוטוקולי אבטחה ייעודיים ומוכנות לכל תרחיש.</p>
+    </div>
+    <div class="media-split">
+      <div class="copy">
+        <div class="feat reveal">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+          <div>
+            <h4 class="en">Crisis &amp; Emergency Management</h4><h4 class="he">ניהול והיערכות למצבי חירום</h4>
+            <p class="en">Robust emergency response plans, real-time crisis management, and field execution — coordinated with local law enforcement, emergency services, and municipal authorities anywhere in the world.</p>
+            <p class="he">הכנת תכניות חירום, ניהול משברים בזמן אמת והוצאה לפועל בשטח — בתיאום מול גורמי ביטחון וחירום, משטרות מקומיות, רשויות וגופי הצלה בכל מקום בעולם.</p>
+          </div>
+        </div>
+        <div class="feat reveal">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div>
+          <div>
+            <h4 class="en">Global Footprint</h4><h4 class="he">פריסה עולמית</h4>
+            <p class="en">A proven track record of successful operations in nearly 100 countries across the globe.</p>
+            <p class="he">ניסיון מוכח ועשיר של פעילות מבצעית בקרוב ל-100 מדינות על פני הגלובוס.</p>
+          </div>
+        </div>
+        <div class="feat reveal">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16l20-7-9 13-2-6-9-0Z"/></svg></div>
+          <div>
+            <h4 class="en">Aviation Security Authority</h4><h4 class="he">אוטוריטה באבטחת תעופה</h4>
+            <p class="en">Led by internationally licensed civil aviation security experts, with direct relationships with global airlines, international airports, and regulatory bodies.</p>
+            <p class="he">הובלה על ידי מומחי אבטחת תעופה אזרחית בעלי רישוי בינלאומי, עם קשרים ישירים מול חברות תעופה, נמלי תעופה וגופים רגולטוריים.</p>
+          </div>
+        </div>
+        <div class="feat reveal">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+          <div>
+            <h4 class="en">Government-Level Coordination</h4><h4 class="he">תיאום ברמה המדינית</h4>
+            <p class="en">Operating in full synchronization with the Israeli Ministry of Transport, executing dozens of complex international operations annually.</p>
+            <p class="he">עבודה בסנכרון ותיאום מלא מול משרד התחבורה הישראלי, עם עשרות מבצעים בינלאומיים מורכבים מדי שנה.</p>
+          </div>
+        </div>
+      </div>
+      <div class="shot reveal">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EckCCV1wJOdG1hUe9zUdsK2yuU/hf_20260608_094638_6bcd2ed7-e126-4e18-852b-81b8323ddd5e.png" alt="Private business jet on the tarmac at a sunlit airport" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHO WE PROTECT ============== -->
+<section class="block" id="protect">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow en">Who We Protect</span>
+      <span class="eyebrow he">קהל היעד</span>
+      <h2 class="en">Tailored Security Solutions</h2>
+      <h2 class="he">פתרונות אבטחה מותאמים אישית</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg></div>
+        <h3 class="en">Corporate &amp; Business</h3><h3 class="he">נסיעות עסקים וחברות</h3>
+        <p class="en">Securing executives and corporate teams during high-stakes international operations.</p>
+        <p class="he">אבטחת מנהלים וצוותים במהלך פעילות עסקית רגישה בחו"ל.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18M3.5 9h17M3.5 15h17"/></svg></div>
+        <h3 class="en">Sports Delegations</h3><h3 class="he">משלחות ספורט</h3>
+        <p class="en">End-to-end protection for athletes, coaching staff, and management at international competitions.</p>
+        <p class="he">מעטפת הגנה מקצה לקצה לספורטאים, צוותי אימון והנהלה בתחרויות בינלאומיות.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 6.5L21 9l-5 4 1.7 7L12 16l-5.7 4L8 13 3 9l6.4-.5L12 2Z"/></svg></div>
+        <h3 class="en">VIPs &amp; HNW Individuals</h3><h3 class="he">אישים (VIP)</h3>
+        <p class="en">Discreet, close-protection services for private individuals requiring a specialized security envelope.</p>
+        <p class="he">אבטחת אישים צמודה ודיסקרטית לאנשים פרטיים הדורשים מערך אבטחה ייעודי.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 20c0-2.2 1-4.1 2.5-5"/></svg></div>
+        <h3 class="en">Organized Groups</h3><h3 class="he">קבוצות מאורגנות</h3>
+        <p class="en">Comprehensive safety logistics for leisure or specialized group travel.</p>
+        <p class="he">ניהול בטיחות ולוגיסטיקה לקבוצות מטיילים בחו"ל.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DESTINATIONS BAND ============== -->
+<section class="block dest">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow en">Operating Worldwide</span>
+      <span class="eyebrow he">פעילות בכל העולם</span>
+      <h2 class="en">Wherever You Travel, We Are Already There</h2>
+      <h2 class="he">לכל מקום אליו תטוסו – אנחנו כבר שם</h2>
+      <p class="en">From safari expeditions and Mediterranean coastlines to tropical retreats — full security coverage across nearly 100 countries.</p>
+      <p class="he">ממסעות ספארי וחופי הים התיכון ועד יעדים טרופיים – כיסוי אבטחתי מלא בקרוב ל-100 מדינות.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card reveal">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EckCCV1wJOdG1hUe9zUdsK2yuU/hf_20260608_094629_2b21fb33-7e4c-47a7-9889-5e19c14cc39c.png" alt="African safari savanna at golden hour" />
+        <span class="en">Africa &middot; Safari</span><span class="he">אפריקה &middot; ספארי</span>
+      </div>
+      <div class="dest-card reveal">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EckCCV1wJOdG1hUe9zUdsK2yuU/hf_20260608_094627_b784aab2-d478-4094-8389-1096e2be1ddc.png" alt="Croatian Adriatic coastline" />
+        <span class="en">Croatia &middot; Adriatic</span><span class="he">קרואטיה &middot; האדריאטי</span>
+      </div>
+      <div class="dest-card reveal">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EckCCV1wJOdG1hUe9zUdsK2yuU/hf_20260608_094636_4d9c25db-059d-40f6-971a-f501cbf5eaa3.png" alt="Goa tropical beach" />
+        <span class="en">Goa &middot; Coast</span><span class="he">גואה &middot; החוף</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section class="block" id="contact" style="background:var(--white); border-top:1px solid var(--line);">
+  <div class="wrap contact-grid contact">
+    <div class="lead-copy reveal">
+      <span class="eyebrow en">Contact</span><span class="eyebrow he">צרו קשר</span>
+      <h2 class="en">Do Not Leave Your Security to Chance</h2>
+      <h2 class="he">אל תשאירו את הביטחון שלכם ליד המקרה</h2>
+      <p class="en">Contact us today for a confidential consultation and a customized threat assessment tailored to your journey.</p>
+      <p class="he">צרו קשר עוד היום לקבלת ייעוץ חסוי והערכת איומים מותאמת אישית לנסיעתכם.</p>
+      <div class="reassure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/></svg><span class="en">Strictly confidential</span><span class="he">חיסיון מוחלט</span></div>
+      <div class="reassure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="en">Response within 24 hours</span><span class="he">מענה תוך 24 שעות</span></div>
+    </div>
+    <form id="leadForm" class="reveal" onsubmit="return submitForm(event)">
+      <div class="row2">
+        <div class="field"><label class="en" for="name">Full Name</label><label class="he" for="name">שם מלא</label><input id="name" name="name" required /></div>
+        <div class="field"><label class="en" for="phone">Phone</label><label class="he" for="phone">טלפון</label><input id="phone" name="phone" type="tel" /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="en" for="email">Email</label><label class="he" for="email">דוא"ל</label><input id="email" name="email" type="email" required /></div>
+        <div class="field"><label class="en" for="dest">Destination</label><label class="he" for="dest">יעד</label><input id="dest" name="destination" /></div>
+      </div>
+      <div class="field"><label class="en" for="msg">Message</label><label class="he" for="msg">הודעה</label><textarea id="msg" name="message"></textarea></div>
+      <button type="submit" class="btn"><span class="en">Contact Our Experts</span><span class="he">דברו עם המומחים שלנו</span></button>
+      <div class="ok" id="okMsg"><span class="en">Thank you — your request has been received. Our team will contact you confidentially within 24 hours.</span><span class="he">תודה — בקשתכם התקבלה. הצוות שלנו ייצור עמכם קשר באופן חסוי תוך 24 שעות.</span></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:30px;height:30px">
+        <circle cx="24" cy="24" r="22" stroke="#0E2A47" stroke-width="1.6"/>
+        <path d="M24 7 C24 7 33 17 33 28 C33 35 29 41 24 41 C19 41 15 35 15 28 C15 17 24 7 24 7 Z" fill="#0E2A47"/>
+        <path d="M24 13 C24 13 29 19 29 27 C29 32 27 36 24 36 C21 36 19 32 19 27 C19 19 24 13 24 13 Z" fill="#B8902F"/>
+        <path d="M9 24 H39" stroke="#B8902F" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="name">Aero<b>Cy</b></span>
+    </a>
+    <div class="muted en">&copy; 2026 AeroCy Global Security. Intelligence-led protection worldwide.</div>
+    <div class="muted he">&copy; 2026 AeroCy Global Security. אבטחה מונחית-מודיעין בכל העולם.</div>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    var html=document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang==='he' ? 'rtl' : 'ltr');
+    document.getElementById('btn-en').classList.toggle('active', lang==='en');
+    document.getElementById('btn-he').classList.toggle('active', lang==='he');
+    try{ localStorage.setItem('aerocy_lang', lang); }catch(e){}
+  }
+  (function(){
+    var saved;
+    try{ saved = localStorage.getItem('aerocy_lang'); }catch(e){}
+    if(saved) setLang(saved);
+  })();
+  function submitForm(e){
+    e.preventDefault();
+    document.getElementById('okMsg').classList.add('show');
+    e.target.querySelectorAll('input,textarea').forEach(function(f){ f.value=''; });
+    return false;
+  }
+
+  /* ===== Scroll & load animations ===== */
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero load sequence — trigger on next frame after the page is ready
+    function playHero(){
+      var hero = document.querySelector('.hero');
+      if(hero) hero.classList.add('loaded');
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', function(){ requestAnimationFrame(playHero); });
+    } else {
+      requestAnimationFrame(playHero);
+    }
+
+    // Scroll reveal
+    var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+    if(reduce || !('IntersectionObserver' in window)){
+      // No motion / no observer support: show everything immediately
+      reveals.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      // Stagger items that share a parent (grids, card rows, feature lists)
+      reveals.forEach(function(el){
+        var idx = 0, prev = el.previousElementSibling;
+        while(prev){
+          if(prev.classList && prev.classList.contains('reveal')) idx++;
+          prev = prev.previousElementSibling;
+        }
+        if(idx > 0) el.style.transitionDelay = Math.min(idx, 6) * 90 + 'ms';
+      });
+      var io = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+    }
+
+    // Header gains shadow / stronger blur once scrolled past the hero
+    var header = document.querySelector('header');
+    var hero = document.querySelector('.hero');
+    if(header && hero){
+      var ticking = false;
+      function update(){
+        var trigger = hero.offsetHeight * 0.6;
+        header.classList.toggle('scrolled', window.scrollY > trigger);
+        ticking = false;
+      }
+      window.addEventListener('scroll', function(){
+        if(!ticking){ requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      update();
+    }
+  })();
+</script>
+</body>
+</html>
