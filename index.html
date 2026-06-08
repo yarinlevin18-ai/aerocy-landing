@@ -8,7 +8,7 @@
 <meta name="description" content="Intelligence-led protection and crisis management for delegations, executives, and individuals traveling worldwide. Operational experience in nearly 100 countries." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@500;600;700&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#0E2A47;
@@ -24,14 +24,15 @@
     --white:#ffffff;
     --shadow:0 18px 50px rgba(14,42,71,.10);
     --radius:16px;
-    --serif:'Fraunces', Georgia, serif;
+    /* One typeface across the whole page (headings use the body font too) */
+    --serif:'Inter', system-ui, sans-serif;
     --sans:'Inter', system-ui, sans-serif;
   }
-  html[lang="he"]{ --serif:'Frank Ruhl Libre', serif; --sans:'Assistant', system-ui, sans-serif; }
+  html[lang="he"]{ --serif:'Assistant', system-ui, sans-serif; --sans:'Assistant', system-ui, sans-serif; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
   body{ font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased; }
-  h1,h2,h3{ font-family:var(--serif); font-weight:500; line-height:1.15; color:var(--navy); letter-spacing:-.01em; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; line-height:1.15; color:var(--navy); letter-spacing:-.02em; }
 
   /* language visibility */
   html[lang="en"] .he{ display:none !important; }
@@ -460,6 +461,14 @@
     document.getElementById('btn-en').classList.toggle('active', lang==='en');
     document.getElementById('btn-he').classList.toggle('active', lang==='he');
     try{ localStorage.setItem('aerocy_lang', lang); }catch(e){}
+    // Replay the hero load sequence so the newly shown language animates in too
+    var hero=document.querySelector('.hero');
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(hero && hero.classList.contains('loaded') && !reduce){
+      hero.classList.remove('loaded');
+      void hero.offsetWidth; /* force reflow so the transition restarts */
+      requestAnimationFrame(function(){ hero.classList.add('loaded'); });
+    }
   }
   (function(){
     var saved;
