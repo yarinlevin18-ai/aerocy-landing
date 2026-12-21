@@ -140,6 +140,7 @@
   .row2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   form .btn{ width:100%; margin-top:6px; }
   .ok{ display:none; background:#eef6ee; border:1px solid #cfe6cf; color:#246b35; padding:14px; border-radius:11px; font-size:.95rem; font-weight:500; margin-top:14px; }
+  .ok a{ color:inherit; text-decoration:underline; }
   .ok.show{ display:block; }
 
   /* footer */
@@ -429,7 +430,7 @@
       </div>
       <div class="field"><label class="en" for="msg">Message</label><label class="he" for="msg">הודעה</label><textarea id="msg" name="message"></textarea></div>
       <button type="submit" class="btn"><span class="en">Contact Our Experts</span><span class="he">דברו עם המומחים שלנו</span></button>
-      <div class="ok" id="okMsg"><span class="en">Thank you — your request has been received. Our team will contact you confidentially within 24 hours.</span><span class="he">תודה — בקשתכם התקבלה. הצוות שלנו ייצור עמכם קשר באופן חסוי תוך 24 שעות.</span></div>
+      <div class="ok" id="okMsg"><span class="en">Your email app should now be open with your request. Press Send there to reach us. Nothing opened? Email <a href="mailto:info@aerocy.io">info@aerocy.io</a>.</span><span class="he">אפליקציית הדוא"ל שלכם אמורה להיפתח עכשיו עם הבקשה. לחצו שם על שליחה כדי שנקבל אותה. לא נפתח? כתבו לנו ל-<a href="mailto:info@aerocy.io">info@aerocy.io</a>.</span></div>
     </form>
   </div>
 </section>
@@ -475,10 +476,28 @@
     try{ saved = localStorage.getItem('aerocy_lang'); }catch(e){}
     if(saved) setLang(saved);
   })();
+  /* The site has no backend, so the form opens a pre-filled email to the
+     address published on the AeroCy site. Fields stay filled in case the
+     visitor's email app does not open. */
+  var CONTACT_EMAIL = 'info@aerocy.io';
   function submitForm(e){
     e.preventDefault();
+    var f = e.target;
+    function val(n){ var el = f.elements[n]; return el ? el.value.trim() : ''; }
+    var name = val('name');
+    var body = [
+      'Name: ' + name,
+      'Phone: ' + val('phone'),
+      'Email: ' + val('email'),
+      'Destination: ' + val('destination'),
+      '',
+      val('message')
+    ].join('\r\n');
+    var subject = 'AeroCy enquiry' + (name ? ' from ' + name : '');
+    window.location.href = 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
     document.getElementById('okMsg').classList.add('show');
-    e.target.querySelectorAll('input,textarea').forEach(function(f){ f.value=''; });
     return false;
   }
 
